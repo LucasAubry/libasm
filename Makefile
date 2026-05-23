@@ -9,6 +9,13 @@ SRCS = ft_strlen/ft_strlen.s \
 
 OBJS = $(SRCS:.s=.o)
 
+TESTS = ft_strlen/test \
+        ft_strcpy/test \
+        ft_strcmp/test \
+        ft_write/test \
+        ft_read/test \
+        ft_strdup/test
+
 AS = nasm
 ASFLAGS = -f elf64
 
@@ -20,16 +27,20 @@ RM = rm -f
 %.o: %.s
 	$(AS) $(ASFLAGS) $< -o $@
 
-all: $(NAME)
+%/test: %/main.c $(NAME)
+	$(CC) $(CFLAGS) $< -L. -lasm -o $@
+
+all: $(NAME) $(TESTS)
 
 $(NAME): $(OBJS)
 	ar rcs $(NAME) $(OBJS)
 
 clean:
 	$(RM) $(OBJS)
+	$(RM) $(TESTS)
 
 fclean: clean
-	$(RM) $(NAME) test
+	$(RM) $(NAME)
 
 re: fclean all
 
