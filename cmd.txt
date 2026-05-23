@@ -1,0 +1,4 @@
+pour compiler :
+
+nasm -f macho64 ft_wirte.s -o ft_write.o
+gcc -arch x86_64 main.c ft_write.o -o test
