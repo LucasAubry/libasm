@@ -5,34 +5,19 @@ char *ft_strdup(const char *s1);
 
 int main(void)
 {
-    char *tests[] = {
-        "hello",
-        "",
-        "aaaaaaaaaaaaaaaaaaaa",
-        NULL
-    };
+    char *dup;
 
-    int i = 0;
+    dup = ft_strdup("hello");
+    printf("%s\n", dup);
+    free(dup);
 
-    while (tests[i])
-    {
-        char *dup = ft_strdup(tests[i]);
+    dup = ft_strdup("");
+    printf("%s\n", dup);
+    free(dup);
 
-        if (!dup)
-        {
-            printf("malloc failed\n");
-            return (1);
-        }
+    dup = ft_strdup("aaaaaaaaaaaaaaaaaaaa");
+    printf("%s\n", dup);
+    free(dup);
 
-        printf("src : \"%s\"\n", tests[i]);
-        printf("dup : \"%s\"\n", dup);
-
-        free(dup);
-
-        printf("--_--------------\n");
-
-        i++;
-    }
-
-    return (0);
+    return 0;
 }

@@ -8,7 +8,7 @@ ft_strdup:
     cmp rdi, 0              ; Vérifier si la chaîne source est NULL
     je _error_null
 
-    push rdi                ; Sauvegarder la chaîne source (et aligner la pile sur 16 bytes)
+    push rdi                ; Sauvegarder la chaîne source sur la pile
     
     call ft_strlen          ; Mesurer la longueur (résultat dans rax)
     inc rax                 ; +1 pour le '\0' de fin
@@ -22,6 +22,7 @@ ft_strdup:
     mov rdi, rax            ; rdi = destination (nouvelle mémoire allouée)
     pop rsi                 ; rsi = source (récupérée depuis la pile)
     call ft_strcpy          ; Copier la chaîne (ft_strcpy renvoie le pointeur de base dans rax)
+	;strcpy a en argument rdi et rsi psk lordre des argument cest rdi, rsi, rdx, rcx, r8, r9 ...)
     ret                     ; Retourner rax
 
 _error_malloc:

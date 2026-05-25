@@ -6,7 +6,7 @@ ft_strcmp:
     mov rcx, 0              ; rcx stockera le caractère de s2
 
 _loop:
-    mov al, byte [rdi]      ; Prendre le caractère de s1
+    mov al, byte [rdi]      ; Prendre le caractère de s1 [] = contenu a cette adresse
     mov cl, byte [rsi]      ; Prendre le caractère de s2
     
     cmp al, 0               ; Sommes-nous à la fin de s1 ?
